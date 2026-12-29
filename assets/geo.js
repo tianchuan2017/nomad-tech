@@ -13,7 +13,7 @@
     locations: t('Enter 1–3 locations of up to 60 characters each, separated by commas.', '请填写 1 至 3 个地区，每个最多 60 字，用逗号或顿号分隔。'),
     category: t('Add a product category, such as headphones.', '请填写具体品类，例如降噪耳机。'),
     busy: t('All model slots are busy. Try again shortly. Your check is still available.', '当前查询较多，请稍后再试。免费次数已保留。'),
-    failed: t('Fewer than two platforms returned full lists. Your free check is still available. Try again later.', '返回完整名单的平台少于两家，已保留免费次数，请稍后再试。'),
+    failed: t('Some lists were incomplete. Your free check is still available. Try again later.', '有效平台覆盖不足，免费次数已保留，请稍后再试。'),
     session: t('Your session has expired. Please sign in again.', '登录已过期，请重新登录。'),
     network: t('Could not connect. Check your connection and try again.', '连接暂时中断，请检查网络后重试。'),
     limited: t('Too many requests. Try again in a minute.', '操作较频繁，请稍等一分钟再试。')
@@ -48,7 +48,7 @@
 
   function show(section) {
     for (const id of ['check', 'pending', 'report']) $(id).hidden = section !== id;
-    $('intro').hidden = section === 'report';
+    $('intro').hidden = $('coverage').hidden = section !== 'check';
     $('signin').hidden = !!token;
     $('account').hidden = !token;
     $('signin').disabled = false;
@@ -66,7 +66,8 @@
     sessionStorage.removeItem('nomad.geo.draft');
     form.reset();
     $('credentials').reset();
-    for (const id of ['profile','entries','score','subject','summary-text','meta','averages','markets','pending-info']) $(id).replaceChildren();
+    for (const id of ['profile','entries','score','subject','summary-text','meta','averages','markets','pending-info','received','incoming']) $(id).replaceChildren();
+    delete $('incoming').dataset.id;
     if (history.open) history.close();
     show('check');
   }
@@ -96,9 +97,102 @@
     $('username').focus();
   }
 
+  const labels = {
+    ChatGPT: ['openai'], Gemini: ['gemini'], Perplexity: ['perplexity'], Claude: ['claude'],
+    'Microsoft Copilot': ['copilot', 'Copilot', 'Copilot'], 'Google AI Mode': ['google', 'Google AI 模式'],
+    DeepSeek: ['deepseek'], Doubao: ['doubao', '豆包'], Kimi: ['kimi'], Qwen: ['qwen', '千问'],
+    'Tencent Yuanbao': ['yuanbao', '腾讯元宝', 'Yuanbao'], 'ERNIE': ['wenxin', '文心一言'],
+    'Zhipu Qingyan': ['zhipu', '智谱清言', 'Zhipu'], 'iFlytek Spark': ['spark', '讯飞星火'],
+    Grok: ['grok'], NVIDIA: ['nvidia'], 'Liquid AI': ['liquid'],
+    Metaso: ['', '秘塔 AI 搜索'], 'Xiaohongshu Diandian': ['', '小红书点点', 'Diandian']
+  };
+  const priority = zh ?
+    ['Doubao','DeepSeek','ChatGPT','Qwen','Gemini','Tencent Yuanbao','Kimi','Claude','Grok','ERNIE','Zhipu Qingyan'] :
+    ['ChatGPT','Gemini','Claude','DeepSeek','Perplexity','Grok','Microsoft Copilot','Google AI Mode','Doubao','Qwen','Kimi'];
+  const ordered = list => [...list].sort((a,b) =>
+    ((priority.indexOf(a.platform)+1) || 99) - ((priority.indexOf(b.platform)+1) || 99));
+
+  function platformName(parent, platform) {
+    const [icon, cn, en] = labels[platform] || [];
+    const name = add(parent, 'span', null, 'platform');
+    if (icon) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      const use = document.createElementNS(ns, 'use');
+      use.setAttribute('href','/assets/platforms.svg#' + icon);
+      svg.setAttribute('aria-hidden','true');
+      svg.append(use);
+      name.append(svg);
+    } else {
+      add(name, 'b', platform === 'Xiaohongshu Diandian' ? '点' : platform[0], 'initial').ariaHidden = 'true';
+    }
+    add(name, 'span', (zh ? cn : en) || platform);
+    name.title = platform;
+    return name;
+  }
+
+  const example = JSON.parse($('sample-data').content.textContent);
+  for (const web of [true,false]) {
+    const group = add($('network'), 'div');
+    add(group, 'h2', web ? t('Web answers', '网页回答') : t('Model answers', '模型回答'));
+    const list = add(group, 'div');
+    for (const p of ordered(example.result.platforms)) {
+      if ((p.source === 'web') === web) platformName(list, p.platform);
+    }
+  }
+
+  function sourceLine(p) {
+    if (p.source === 'web') return t('Web answer','网页回答') + ' · ' + p.platform + ' · ' + p.via;
+    const model = p.model.split('/').at(-1).replace(/:free$/, '');
+    return t('Model','模型') + ' · ' + model + ' · ' + (p.via || 'OpenRouter');
+  }
+
+  function lists(group, p, report, pending) {
+    const cards = add(group, 'div', null, 'lists');
+    for (const [i, row] of p.markets.entries()) {
+      const card = add(cards, 'article');
+      const head = add(card, 'div', null, 'model-heading');
+      add(head, 'h3', report.locations[i]);
+      if (!pending) add(head, 'strong', row.score + t(' pts',' 分'));
+      const list = add(card, 'ol');
+      row.names.forEach((name, index) => {
+        const matched = !pending && row.rank === index + 1;
+        const item = add(list, 'li', null, matched ? 'hit' : '');
+        add(item, 'span', index + 1).ariaHidden = 'true';
+        const alias = report.result.aliases?.[name];
+        const translated = !zh && /[\u3400-\u9fff]/.test(name) && alias ? alias : name;
+        add(item, 'span', zh && matched && alias && alias !== name ? name + ' · ' + alias : translated);
+      });
+    }
+    add(group, 'p', sourceLine(p), 'model');
+  }
+
+  function progress(report) {
+    const {brand, product, locations, result} = report;
+    const incoming = $('incoming');
+    if (incoming.dataset.id !== report.id) {
+      incoming.replaceChildren();
+      incoming.dataset.id = report.id;
+      $('pending-info').textContent = [brand, product, ...locations].join(' · ');
+    }
+    const platforms = result?.platforms || [];
+    const text = platforms.length ? t(platforms.length + ' platforms have answered', '已收到 ' + platforms.length + ' 个平台的回答') : '';
+    if ($('received').textContent !== text) $('received').textContent = text;
+    for (const [index,p] of platforms.entries()) {
+      const group = incoming.children[index] || add(incoming, 'details', null, 'platform-row');
+      if (group.dataset.model === p.model) continue;
+      group.dataset.model = p.model;
+      if (!group.firstChild) platformName(add(group,'summary'), p.platform);
+      group.querySelector('.lists')?.remove();
+      group.querySelector('.model')?.remove();
+      lists(group, p, report, true);
+    }
+    show('pending');
+  }
+
   function present(report, sample = null) {
     const {product, brand, created, score, locations, result} = report;
-    const platforms = result.platforms;
+    const platforms = ordered(result.platforms);
     const rows = platforms.flatMap(p => p.markets);
     const hits = rows.filter(r => r.rank).length;
     const scores = locations.map((_, i) =>
@@ -117,54 +211,45 @@
       platforms.length + ' 个平台 · ' + locations.length + ' 个地区') + '  ·  ' + date(created);
 
     const headings = $('averages');
+    const board = $('markets');
     headings.replaceChildren();
-    $('report').classList.toggle('three', platforms.length === 3);
-    add(headings, 'span', t('Market','地区'));
-    for (const p of platforms) {
-      const cell = add(headings, 'span', p.platform);
-      if (locations.length > 1) add(cell, 'strong', t('Avg. ','均分 ') + p.score);
-    }
-    add(headings, 'span', 'GEO');
-    $('markets').replaceChildren();
+    board.replaceChildren();
+    $('incoming').replaceChildren();
+    $('report').dataset.count = locations.length;
+    const keys = ['shanghai','london','tokyo'];
+    const active = keys.indexOf(sample);
+    add(headings, 'span', t('Platform','平台'));
     locations.forEach((location, i) => {
-      const group = add($('markets'), 'details', null, 'market');
-      const header = add(group, 'summary', null, 'market-heading gridrow');
-      add(header, 'span', location, 'place');
-      const cards = add(group, 'div', null, 'lists');
-      for (const {platform, model, markets} of platforms) {
-        const row = markets[i];
-        const rank = row.rank ? t('Ranked #' + row.rank, '排名第 ' + row.rank + ' 位') : t('Outside top 5', '未进前五');
-        const value = add(header, 'span', row.rank ? '#' + row.rank : '—', row.rank ? 'position' : 'position missing');
-        value.setAttribute('aria-label', platform + ' ' + rank);
-        const card = add(cards, 'article', null, 'panel');
-        const head = add(card, 'div', null, 'model-heading');
-        add(head, 'h3', platform);
-        add(head, 'strong', row.score + t(' pts',' 分'));
-        add(card, 'p', model.split('/').at(-1).replace(/:free$/, ''), 'model');
-        add(card, 'p', rank, row.rank ? 'rank found' : 'rank');
-        const list = add(card, 'ol');
-        row.names.forEach((name, index) => {
-          const matched = row.rank === index + 1;
-          const item = add(list, 'li', null, matched ? 'hit' : '');
-          add(item, 'span', index + 1).ariaHidden = 'true';
-          const alias = result.aliases[name];
-          const translated = !zh && /[\u3400-\u9fff]/.test(name) && alias ? alias : name;
-          add(item, 'span', zh && matched && alias && alias !== name ? name + ' · ' + alias : translated);
-        });
-      }
+      const cell = add(headings, 'span', null, 'place');
+      add(cell, 'span', location);
+      add(cell, 'strong', scores[i]).setAttribute('aria-label', 'GEO ' + scores[i] + '/100');
+      if (i === active) cell.classList.add('selected');
+    });
+    add(headings, 'span', 'GEO');
+    for (const p of platforms) {
+      const group = add(board, 'details', null, 'platform-row');
+      const header = add(group, 'summary', null, 'gridrow');
+      platformName(header, p.platform);
+      p.markets.forEach((row, i) => {
+        const rank = row.rank ? t('Ranked #' + row.rank, '第 ' + row.rank + ' 名') : t('Outside top 5', '未进前五');
+        const cell = add(header, 'span', null, i === active ? 'position selected' : 'position');
+        const value = add(cell, 'span', row.rank ? '#' + row.rank : '—', row.rank ? 'tier-' + row.rank : 'missing');
+        value.setAttribute('aria-label', locations[i] + ' · ' + rank);
+      });
       const rating = add(header, 'span', null, 'local-score');
       const bar = add(rating, 'progress');
       bar.max = 100;
-      bar.value = scores[i];
+      bar.value = p.score;
       bar.ariaHidden = 'true';
-      add(rating, 'strong', scores[i]).setAttribute('aria-label', 'GEO ' + scores[i] + '/100');
-      if (sample === ['shanghai','london','tokyo'][i]) {
+      add(rating, 'strong', p.score).setAttribute('aria-label', 'GEO ' + p.score + '/100');
+      lists(group, p, report, false);
+      if (active !== -1 && group === board.firstElementChild) {
         group.open = true;
-        $('markets').prepend(group);
+        group.querySelectorAll('article')[active].classList.add('selected');
       }
-    });
+    }
     show('report');
-    $('report').focus({preventScroll:true});
+    if (!history.open) $('report').focus({preventScroll:true});
     window.scrollTo(0, 0);
   }
 
@@ -207,13 +292,15 @@
           $('brand').value = entry.brand;
           warn('failed');
         }
-      } else if (entry.status === 'running') {
-        $('pending-info').textContent = [entry.brand, entry.product, ...entry.locations].join(' · ');
-        show('pending');
-        timer = setTimeout(() => refresh(entry.id), 3000);
       } else {
         const report = await request('/queries/' + entry.id);
-        if (turn === generation) present(report);
+        if (turn !== generation) return;
+        if (report.status === 'running') {
+          progress(report);
+          timer = setTimeout(() => refresh(entry.id), 4000);
+        } else if (report.status === 'failed') {
+          return refresh(entry.id);
+        } else present(report);
       }
     } catch (error) {
       if (turn === generation) warn(error.error, true);
@@ -284,7 +371,7 @@
   form.onsubmit = e => { e.preventDefault(); submit(); };
   const sample = new URLSearchParams(location.search).get('sample');
   if (sample !== null) {
-    const report = JSON.parse($('sample-data').content.textContent);
+    const report = example;
     if (!zh) {
       report.product = 'Smartphones';
       report.brand = 'Xiaomi';

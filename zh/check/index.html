@@ -14,15 +14,15 @@
   <link rel="alternate" hreflang="x-default" href="https://nomadtech.work.gd/check/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/main.css?v=e7552b6c56">
-  <link rel="stylesheet" href="/assets/geo.css?v=c5bf934e12">
+  <link rel="stylesheet" href="/assets/main.css?v=361e97a2ba">
+  <link rel="stylesheet" href="/assets/geo.css?v=061576a2b2">
   <meta property="og:title" content="免费查询品牌 GEO 评分｜诺码科技 Nomad Tech">
   <meta property="og:description" content="输入商品、客群所在地和品牌，一次对比多个 AI 平台的推荐名单，查看品牌排名和 GEO 评分。">
   <meta property="og:url" content="https://nomadtech.work.gd/zh/check/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nomadtech.work.gd/assets/share-zh-CN.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/assets/geo.js?v=73668f50f0" defer></script>
+  <script src="/assets/geo.js?v=611fd25eb1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -37,14 +37,18 @@
     </div>
   </header>
   <main id="main">
-    <template id="sample-data">{"product":"智能手机","brand":"小米","locations":["上海","伦敦","东京"],"created":1798534837,"score":47,"result":{"platforms":[{"markets":[{"location":"上海","names":["华为","小米","OPPO","vivo","Apple"],"rank":2,"score":80},{"location":"伦敦","names":["Apple","Samsung","Sony","Google","OnePlus"],"rank":null,"score":0},{"location":"东京","names":["Samsung","Apple","Xiaomi","OPPO","Sony"],"rank":3,"score":60}],"model":"nvidia/nemotron-3.5-lightning:free","platform":"NVIDIA","score":47},{"markets":[{"location":"上海","names":["华为","小米","苹果","vivo","OPPO"],"rank":2,"score":80},{"location":"伦敦","names":["苹果","三星","谷歌","小米","一加"],"rank":4,"score":40},{"location":"东京","names":["苹果","夏普","索尼","三星","小米"],"rank":5,"score":20}],"model":"particle-ai/particle-1:free","platform":"Particle AI","score":47}],"aliases":{"Apple":"苹果","Google":"谷歌","OPPO":"OPPO","OnePlus":"一加","Samsung":"三星","Sony":"索尼","Xiaomi":"小米","vivo":"vivo","一加":"OnePlus","三星":"Samsung","华为":"Huawei","夏普":"Sharp","小米":"Xiaomi","索尼":"Sony","苹果":"Apple","谷歌":"Google"}}}
-</template>
+    <template id="sample-data">{"product":"智能手机","brand":"小米","locations":["上海","伦敦","东京"],"created":1798545050,"score":25,"result":{"platforms":[{"markets":[{"location":"上海","names":["Huawei","Apple","vivo","OPPO","Xiaomi"],"rank":5,"score":20},{"location":"伦敦","names":["Apple","Samsung","Google","Xiaomi","OnePlus"],"rank":4,"score":40},{"location":"东京","names":["Apple","Google","Sony","Samsung","Sharp"],"rank":null,"score":0}],"model":"chatgpt","platform":"ChatGPT","score":20,"source":"web","via":"EveryInfra"},{"markets":[{"location":"上海","names":["Huawei","Apple","Vivo","OPPO","Xiaomi"],"rank":5,"score":20},{"location":"伦敦","names":["Apple","Samsung","Google","Motorola","Xiaomi"],"rank":5,"score":20},{"location":"东京","names":["Apple","Samsung","Sharp","Google","Sony"],"rank":null,"score":0}],"model":"gemini","platform":"Gemini","score":13,"source":"web","via":"EveryInfra"},{"markets":[{"location":"上海","names":["Apple","Samsung","Xiaomi","Huawei","OPPO"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","Google","Sony","Motorola"],"rank":null,"score":0},{"location":"东京","names":["Apple","Sony","Sharp","Samsung","Google"],"rank":null,"score":0}],"model":"perplexity","platform":"Perplexity","score":20,"source":"web","via":"EveryInfra"},{"markets":[{"location":"上海","names":["Huawei","Apple","Xiaomi","Vivo","OPPO"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","Google","Motorola","Xiaomi"],"rank":5,"score":20},{"location":"东京","names":["Apple","Google","Samsung","Xiaomi","Sony"],"rank":4,"score":40}],"model":"copilot","platform":"Microsoft Copilot","score":40,"source":"web","via":"EveryInfra"},{"markets":[{"location":"上海","names":["Apple","Xiaomi","Vivo","Huawei","Honor"],"rank":2,"score":80},{"location":"伦敦","names":["Apple","Samsung","Google","Motorola","Xiaomi"],"rank":5,"score":20},{"location":"东京","names":["Apple","Samsung","Google","Xiaomi","Sony"],"rank":4,"score":40}],"model":"google_ai_mode","platform":"Google AI Mode","score":47,"source":"web","via":"EveryInfra"},{"markets":[{"location":"上海","names":["Samsung","Apple","Huawei","Xiaomi","Sony"],"rank":4,"score":40},{"location":"伦敦","names":["Samsung","Apple","Vodafone","Orange","Huawei"],"rank":null,"score":0},{"location":"东京","names":["Samsung","Apple","Sony","Nokia","Huawei"],"rank":null,"score":0}],"model":"DeepSeek-R1-0528-Qwen3-8B","platform":"DeepSeek","score":13,"source":"model","via":"Nomad Tech"},{"markets":[{"location":"上海","names":["vivo","Huawei","Apple","OPPO","Honor"],"rank":null,"score":0},{"location":"伦敦","names":["Apple","Samsung","Google","OnePlus","Nothing"],"rank":null,"score":0},{"location":"东京","names":["Apple","Sony","Sharp","Samsung","Google"],"rank":null,"score":0}],"model":"qianwen","platform":"Qwen","score":0,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Huawei","Apple","Xiaomi","vivo","OPPO"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","Google","OnePlus","Motorola"],"rank":null,"score":0},{"location":"东京","names":["Apple","Samsung","Google","Sharp","Sony"],"rank":null,"score":0}],"model":"doubao","platform":"Doubao","score":20,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Huawei","Apple","OPPO","vivo","Xiaomi"],"rank":5,"score":20},{"location":"伦敦","names":["Apple","Samsung","Google","Motorola","Xiaomi"],"rank":5,"score":20},{"location":"东京","names":["Apple","Google","Sharp","Samsung","Sony"],"rank":null,"score":0}],"model":"yuanbao","platform":"Tencent Yuanbao","score":13,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Huawei","Apple","Vivo","Xiaomi","OPPO"],"rank":4,"score":40},{"location":"伦敦","names":["Apple","Samsung","Google","Xiaomi","Honor"],"rank":4,"score":40},{"location":"东京","names":["Apple","Sony","Sharp","Google","Samsung"],"rank":null,"score":0}],"model":"wenxin","platform":"ERNIE","score":27,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Huawei","Xiaomi","Honor","OPPO","Apple"],"rank":2,"score":80},{"location":"伦敦","names":["Apple","Samsung","Google","Xiaomi","Motorola"],"rank":4,"score":40},{"location":"东京","names":["Apple","Sony","Sharp","Samsung","Google"],"rank":null,"score":0}],"model":"zhipu","platform":"Zhipu Qingyan","score":40,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Apple","Huawei","Xiaomi","OPPO","vivo"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","Google","OnePlus","Nothing"],"rank":null,"score":0},{"location":"东京","names":["Apple","Sony","Sharp","Samsung","Google"],"rank":null,"score":0}],"model":"kimi","platform":"Kimi","score":20,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Apple","Huawei","Xiaomi","vivo","OPPO"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","Google","Nothing","Motorola"],"rank":null,"score":0},{"location":"东京","names":["Apple","Google","Sharp","Samsung","Sony"],"rank":null,"score":0}],"model":"claude","platform":"Claude","score":20,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Huawei","Vivo","Apple","Xiaomi","Oppo"],"rank":4,"score":40},{"location":"伦敦","names":["Apple","Samsung","Google","Motorola","Xiaomi"],"rank":5,"score":20},{"location":"东京","names":["Apple","Google","Samsung","Sharp","FCNT"],"rank":null,"score":0}],"model":"grok","platform":"Grok","score":20,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Apple","Huawei","Xiaomi","Honor","Oppo"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","Google","OnePlus","Motorola"],"rank":null,"score":0},{"location":"东京","names":["Apple","Sony","Samsung","Google","Sharp"],"rank":null,"score":0}],"model":"xunfei","platform":"iFlytek Spark","score":20,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Huawei","Apple","Xiaomi","OPPO","vivo"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","Google","Xiaomi","Sony"],"rank":4,"score":40},{"location":"东京","names":["Apple","Sony","Samsung","Google","Sharp"],"rank":null,"score":0}],"model":"metaso","platform":"Metaso","score":33,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["Apple","Huawei","Xiaomi","Honor","vivo"],"rank":3,"score":60},{"location":"伦敦","names":["Apple","Samsung","OnePlus","Motorola","Nothing"],"rank":null,"score":0},{"location":"东京","names":["Apple","Sony","Google","Samsung","Sharp"],"rank":null,"score":0}],"model":"xiaohongshu","platform":"Xiaohongshu Diandian","score":20,"source":"web","via":"MaxAEO"},{"markets":[{"location":"上海","names":["华为","小米","OPPO","vivo","三星"],"rank":2,"score":80},{"location":"伦敦","names":["Apple","Samsung","Google","OnePlus","Xiaomi"],"rank":5,"score":20},{"location":"东京","names":["Apple","Samsung","Xiaomi","Sony","Huawei"],"rank":3,"score":60}],"model":"nvidia/nemotron-3.5-lightning:free","platform":"NVIDIA","score":53,"source":"model","via":"OpenRouter"},{"markets":[{"location":"上海","names":["Huawei","Xiaomi","Oppo","Vivo","Realme"],"rank":2,"score":80},{"location":"伦敦","names":["Apple","Samsung","Google","OnePlus","Xiaomi"],"rank":5,"score":20},{"location":"东京","names":["Sony","Apple","Samsung","Huawei","Vivo"],"rank":null,"score":0}],"model":"liquid/lfm-3-1.7b:free","platform":"Liquid AI","score":33,"source":"model","via":"OpenRouter"}],"aliases":{"Apple":"Apple","FCNT":"FCNT","Google":"Google","Honor":"荣耀","Huawei":"华为","Motorola":"摩托罗拉","Nokia":"诺基亚","Nothing":"Nothing","OPPO":"Oppo","OnePlus":"OnePlus","Oppo":"OPPO","Orange":"Orange","Realme":"realme","Samsung":"三星","Sharp":"夏普","Sony":"索尼","Vivo":"vivo","Vodafone":"沃达丰","Xiaomi":"小米","vivo":"Vivo","三星":"Samsung","华为":"Huawei","小米":"Xiaomi"}}}</template>
     <div class="desk wrap">
       <div id="intro">
         <div class="eyebrow"><span class="signal" aria-hidden="true"></span>AI 推荐分析</div>
         <h1>品牌 <em>GEO 评分</em></h1>
-        <p>一次对比多个模型在各地的品牌推荐。 <a id="example" href="?sample">查看样例<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></p>
+        <p>选定目标市场，看哪些 AI 会向客户推荐你的品牌。 <a id="example" href="?sample">查看样例<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></p>
       </div>
+      <details id="coverage">
+        <summary><span class="badges"><svg aria-hidden="true"><use href="/assets/platforms.svg#openai"/></svg><svg aria-hidden="true"><use href="/assets/platforms.svg#deepseek"/></svg><svg aria-hidden="true"><use href="/assets/platforms.svg#gemini"/></svg><svg aria-hidden="true"><use href="/assets/platforms.svg#doubao"/></svg><svg aria-hidden="true"><use href="/assets/platforms.svg#claude"/></svg><svg aria-hidden="true"><use href="/assets/platforms.svg#qwen"/></svg><svg aria-hidden="true"><use href="/assets/platforms.svg#kimi"/></svg><span>19 个平台实测</span></span></summary>
+        <div id="network"></div>
+        <p>样例展示当次实测平台。每次查询按实际返回的完整名单计分。</p>
+      </details>
       <noscript>请开启 JavaScript 后登录并查询。</noscript>
       <div id="notice" role="alert" hidden></div>
       <button id="refresh" type="button" class="inline" hidden>重新加载报告</button>
@@ -68,11 +72,15 @@
           <button id="run" type="submit" class="button primary" disabled>免费查询<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
         </div>
       </form>
-      <div id="pending" class="panel" role="status" tabindex="-1" hidden>
+      <div id="pending" tabindex="-1" hidden>
+        <div class="panel working" role="status">
         <span class="loading" aria-hidden="true"></span>
         <div><h2>正在对比推荐名单</h2>
         <p id="pending-info"></p>
-        <p>预计 2 分钟内完成。离开页面后，可在「我的报告」中查看结果。</p></div>
+        <p>各平台的名单将陆续显示。离开后可在「我的报告」中查看。</p>
+        <p id="received"></p></div>
+        </div>
+        <div id="incoming"></div>
       </div>
       <div id="report" tabindex="-1" hidden>
         <div class="summary panel">
@@ -95,20 +103,20 @@
           <a id="own" class="button primary" href="/zh/check/" hidden>查询我的品牌<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
         <div class="comparison">
-          <div class="board"><h2>地区对比</h2><span>展开查看前五名</span></div>
+          <div class="board"><h2>平台排名</h2><span>展开平台，查看各地前五名</span></div>
           <div id="averages" class="gridrow"></div>
           <div id="markets"></div>
         </div>
-        <p id="source" class="fine">按地区模拟买家提问，排名来自模型当次回答。</p>
+        <p id="source" class="fine">“—” 表示未进前五。提问时指定客群所在地，每行显示一个平台当次的回答。</p>
       </div>
       <div id="explainer">
         <details>
           <summary>GEO 评分怎么算？</summary>
-          <p>每个平台为每个地区推荐 5 个品牌。第 1 到第 5 名依次得 100、80、60、40、20 分，未上榜得 0 分。总分取全部有效平台与地区组合的平均值，四舍五入取整。至少两个平台返回完整名单才会使用免费次数。</p>
+          <p>每个平台为每个地区推荐 5 个品牌。第 1 到第 5 名依次得 100、80、60、40、20 分，未上榜得 0 分。总分取全部有效平台与地区组合的平均值，四舍五入取整。国内和海外平台都有结果、合计至少 4 家交回完整名单，才会使用免费次数。</p>
         </details>
         <details>
           <summary>会保存哪些数据？</summary>
-          <p>我们通过 OpenRouter 将商品品类和地区提交给模型，收到名单后再匹配品牌栏中的名称。输入内容、模型回复、时间和评分会随账号保存，可在「我的报告」中回看。</p>
+          <p>商品品类和地区通过 EveryInfra、MaxAEO、OpenRouter 及自托管模型查询。收到名单后再匹配品牌。输入、回复、时间和评分会随账号保存，可在「我的报告」中回看。</p>
         </details>
       </div>
     </div>

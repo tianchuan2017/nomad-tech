@@ -57,6 +57,19 @@ body#home main{overflow:clip;background:radial-gradient(ellipse min(56vw,900px) 
 .lead p:lang(zh-CN){max-width:min(38vw,515px)}
 .lead p span{display:inline-block}
 .actions{margin-top:36px;gap:29px}
+.badges,.reach{display:flex;align-items:center}
+.reach{gap:4px;color:#a2b6da;margin-top:28px}
+.badges{gap:clamp(8px,1vw,14px);font-size:13px;line-height:1.4;letter-spacing:-.01em;font-weight:500}
+.badges svg{width:21px;height:21px;flex:none}
+.badges span{padding-left:15px;margin-left:3px;border-left:1px solid var(--edge)}
+.reach .up{width:14px}
+.reach:hover{color:#dfeaff}
+@media(max-width:980px){
+ .badges{font-size:12px;gap:8px}.badges svg{width:18px;height:18px}.badges span{padding-left:9px;margin-left:2px}
+}
+@media(max-width:760px){.reach{margin-top:20px}}
+@media(max-width:395px){.badges{font-size:11px;gap:7px}.badges svg{width:16px;height:16px}.badges span{padding-left:7px;margin-left:0}}
+@media(max-width:345px){.badges svg:nth-child(7){display:none}}
 .actions a{font-size:15px;white-space:nowrap}
 .secondary,.text-link{gap:10px;font-weight:530}
 .secondary{color:#e0e8fa}
