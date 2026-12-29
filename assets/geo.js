@@ -103,6 +103,8 @@
     DeepSeek: ['deepseek'], Doubao: ['doubao', '豆包'], Kimi: ['kimi'], Qwen: ['qwen', '千问'],
     'Tencent Yuanbao': ['yuanbao', '腾讯元宝', 'Yuanbao'], 'ERNIE': ['wenxin', '文心一言'],
     'Zhipu Qingyan': ['zhipu', '智谱清言', 'Zhipu'], 'iFlytek Spark': ['spark', '讯飞星火'],
+    'Mistral AI': ['mistral', 'Mistral', 'Mistral'], 'Google Gemma': ['gemma', 'Gemma', 'Gemma'],
+    'GLM': ['zhipu', '智谱 GLM'],
     Grok: ['grok'], NVIDIA: ['nvidia'], 'Liquid AI': ['liquid'],
     Metaso: ['', '秘塔 AI 搜索'], 'Xiaohongshu Diandian': ['', '小红书点点', 'Diandian']
   };
@@ -112,7 +114,8 @@
   const ordered = list => [...list].sort((a,b) =>
     ((priority.indexOf(a.platform)+1) || 99) - ((priority.indexOf(b.platform)+1) || 99));
 
-  function platformName(parent, platform) {
+  function platformName(parent, p) {
+    const platform = p.platform === 'Zhipu Qingyan' && p.source === 'model' ? 'GLM' : p.platform;
     const [icon, cn, en] = labels[platform] || [];
     const name = add(parent, 'span', null, 'platform');
     if (icon) {
@@ -137,7 +140,7 @@
     add(group, 'h2', web ? t('Web answers', '网页回答') : t('Model answers', '模型回答'));
     const list = add(group, 'div');
     for (const p of ordered(example.result.platforms)) {
-      if ((p.source === 'web') === web) platformName(list, p.platform);
+      if ((p.source === 'web') === web) platformName(list, p);
     }
   }
 
@@ -176,13 +179,15 @@
       $('pending-info').textContent = [brand, product, ...locations].join(' · ');
     }
     const platforms = result?.platforms || [];
-    const text = platforms.length ? t(platforms.length + ' platforms have answered', '已收到 ' + platforms.length + ' 个平台的回答') : '';
+    const text = platforms.length ? t(platforms.length === 1 ? '1 platform has answered' : platforms.length + ' platforms have answered', '已收到 ' + platforms.length + ' 个平台的回答') : '';
     if ($('received').textContent !== text) $('received').textContent = text;
     for (const [index,p] of platforms.entries()) {
       const group = incoming.children[index] || add(incoming, 'details', null, 'platform-row');
       if (group.dataset.model === p.model) continue;
       group.dataset.model = p.model;
-      if (!group.firstChild) platformName(add(group,'summary'), p.platform);
+      const heading = group.querySelector('summary') || add(group, 'summary');
+      heading.replaceChildren();
+      platformName(heading, p);
       group.querySelector('.lists')?.remove();
       group.querySelector('.model')?.remove();
       lists(group, p, report, true);
@@ -229,7 +234,7 @@
     for (const p of platforms) {
       const group = add(board, 'details', null, 'platform-row');
       const header = add(group, 'summary', null, 'gridrow');
-      platformName(header, p.platform);
+      platformName(header, p);
       p.markets.forEach((row, i) => {
         const rank = row.rank ? t('Ranked #' + row.rank, '第 ' + row.rank + ' 名') : t('Outside top 5', '未进前五');
         const cell = add(header, 'span', null, i === active ? 'position selected' : 'position');
