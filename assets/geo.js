@@ -96,55 +96,75 @@
     $('username').focus();
   }
 
-  function present(report) {
+  function present(report, sample = null) {
     const {product, brand, created, score, locations, result} = report;
     const platforms = result.platforms;
     const rows = platforms.flatMap(p => p.markets);
     const hits = rows.filter(r => r.rank).length;
+    const scores = locations.map((_, i) =>
+      Math.round(platforms.reduce((sum, p) => sum + p.markets[i].score, 0) / platforms.length));
+    const high = Math.max(...scores), low = Math.min(...scores);
+    const strongest = locations[scores.indexOf(high)], weakest = locations[scores.indexOf(low)];
     $('score').textContent = score;
     $('arc').setAttribute('stroke-dasharray', score + ' 100');
     $('subject').textContent = brand + ' · ' + product;
     $('summary-text').textContent = t(
-      'Your brand appeared on ' + hits + ' of ' + rows.length + ' shortlists.',
-      '共获得 ' + rows.length + ' 份推荐名单，你的品牌上榜 ' + hits + ' 次。');
+      'Listed ' + hits + ' out of ' + rows.length + ' times.',
+      rows.length + ' 份名单，' + hits + ' 次上榜。') + (high > low ? t(
+      ' ' + strongest + ' leads ' + weakest + ' by ' + (high - low) + ' points.',
+      strongest + '比' + weakest + '高 ' + (high - low) + ' 分。') : '');
     $('meta').textContent = t(platforms.length + ' platforms · ' + locations.length + (locations.length === 1 ? ' market' : ' markets'),
       platforms.length + ' 个平台 · ' + locations.length + ' 个地区') + '  ·  ' + date(created);
-    $('averages').replaceChildren();
-    if (locations.length > 1) {
-      for (const p of platforms) {
-        const label = add($('averages'), 'span', p.platform + ' ');
-        add(label, 'strong', p.score + t(' pts',' 分'));
-      }
+
+    const headings = $('averages');
+    headings.replaceChildren();
+    $('report').classList.toggle('three', platforms.length === 3);
+    add(headings, 'span', t('Market','地区'));
+    for (const p of platforms) {
+      const cell = add(headings, 'span', p.platform);
+      if (locations.length > 1) add(cell, 'strong', t('Avg. ','均分 ') + p.score);
     }
+    add(headings, 'span', 'GEO');
     $('markets').replaceChildren();
     locations.forEach((location, i) => {
-      const group = add($('markets'), 'section', null, 'market');
-      const header = add(group, 'div', null, 'market-heading');
-      add(header, 'h2', location);
-      const localScore = Math.round(platforms.reduce((sum,p) => sum + p.markets[i].score, 0) / platforms.length);
-      add(header, 'span', t('Market GEO ', '地区 GEO ') + localScore + '/100');
+      const group = add($('markets'), 'details', null, 'market');
+      const header = add(group, 'summary', null, 'market-heading gridrow');
+      add(header, 'span', location, 'place');
       const cards = add(group, 'div', null, 'lists');
       for (const {platform, model, markets} of platforms) {
         const row = markets[i];
+        const rank = row.rank ? t('Ranked #' + row.rank, '排名第 ' + row.rank + ' 位') : t('Outside top 5', '未进前五');
+        const value = add(header, 'span', row.rank ? '#' + row.rank : '—', row.rank ? 'position' : 'position missing');
+        value.setAttribute('aria-label', platform + ' ' + rank);
         const card = add(cards, 'article', null, 'panel');
         const head = add(card, 'div', null, 'model-heading');
         add(head, 'h3', platform);
         add(head, 'strong', row.score + t(' pts',' 分'));
         add(card, 'p', model.split('/').at(-1).replace(/:free$/, ''), 'model');
-        add(card, 'p', row.rank ? t('Ranked #' + row.rank, '排名第 ' + row.rank + ' 位') :
-          t('Outside top 5', '未进前五'), row.rank ? 'rank found' : 'rank');
+        add(card, 'p', rank, row.rank ? 'rank found' : 'rank');
         const list = add(card, 'ol');
         row.names.forEach((name, index) => {
           const matched = row.rank === index + 1;
           const item = add(list, 'li', null, matched ? 'hit' : '');
           add(item, 'span', index + 1).ariaHidden = 'true';
           const alias = result.aliases[name];
-          add(item, 'span', zh && matched && alias && alias !== name ? name + ' · ' + alias : name);
+          const translated = !zh && /[\u3400-\u9fff]/.test(name) && alias ? alias : name;
+          add(item, 'span', zh && matched && alias && alias !== name ? name + ' · ' + alias : translated);
         });
+      }
+      const rating = add(header, 'span', null, 'local-score');
+      const bar = add(rating, 'progress');
+      bar.max = 100;
+      bar.value = scores[i];
+      bar.ariaHidden = 'true';
+      add(rating, 'strong', scores[i]).setAttribute('aria-label', 'GEO ' + scores[i] + '/100');
+      if (sample === ['shanghai','london','tokyo'][i]) {
+        group.open = true;
+        $('markets').prepend(group);
       }
     });
     show('report');
-    $('report').focus({preventScroll: true});
+    $('report').focus({preventScroll:true});
     window.scrollTo(0, 0);
   }
 
@@ -262,7 +282,30 @@
   };
   $('refresh').onclick = () => refresh();
   form.onsubmit = e => { e.preventDefault(); submit(); };
-  document.querySelector('.language').onclick = () => {
+  const sample = new URLSearchParams(location.search).get('sample');
+  if (sample !== null) {
+    const report = JSON.parse($('sample-data').content.textContent);
+    if (!zh) {
+      report.product = 'Smartphones';
+      report.brand = 'Xiaomi';
+      report.locations = ['Shanghai', 'London', 'Tokyo'];
+    }
+    document.querySelector('.language').search = location.search;
+    $('report-title').textContent = t('Sample GEO report', 'GEO 报告样例');
+    $('own').hidden = false;
+    $('consult').hidden = true;
+    present(report, sample);
+    const go = () => location.assign(location.pathname);
+    $('signin').textContent = t('Back to check','返回查询');
+    $('signin').onclick = $('account').onclick = go;
+    window.addEventListener('pageshow', () => {
+      const signedIn = !!sessionStorage.getItem('nomad.geo.session');
+      $('signin').hidden = signedIn;
+      $('account').hidden = !signedIn;
+    });
+    return;
+  }
+  document.querySelector('.language').onclick = $('example').onclick = () => {
     if (!form.hidden) sessionStorage.setItem('nomad.geo.draft', JSON.stringify(inputs()));
   };
   const draft = sessionStorage.getItem('nomad.geo.draft');
@@ -277,9 +320,11 @@
   else show('check');
   window.addEventListener('pageshow', e => {
     if (e.persisted) {
-      token = sessionStorage.getItem('nomad.geo.session');
-      if (token) refresh();
-      else reset();
+      const current = sessionStorage.getItem('nomad.geo.session');
+      if (current) {
+        token = current;
+        refresh();
+      } else if (token) reset();
     }
   });
 })();

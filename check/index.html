@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060914">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://geo.178.157.60.143.nip.io:8443; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Free brand GEO score | Nomad Tech</title>
@@ -13,15 +14,15 @@
   <link rel="alternate" hreflang="x-default" href="https://nomadtech.work.gd/check/">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/main.css?v=b23738fd33">
-  <link rel="stylesheet" href="/assets/geo.css?v=29ea3cd209">
+  <link rel="stylesheet" href="/assets/main.css?v=e7552b6c56">
+  <link rel="stylesheet" href="/assets/geo.css?v=c5bf934e12">
   <meta property="og:title" content="Free brand GEO score | Nomad Tech">
   <meta property="og:description" content="Enter your product, target markets and brand to compare AI recommendations and see your GEO score.">
   <meta property="og:url" content="https://nomadtech.work.gd/check/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://nomadtech.work.gd/assets/share-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/assets/geo.js?v=ed37e41b06" defer></script>
+  <script src="/assets/geo.js?v=73668f50f0" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,28 +37,30 @@
     </div>
   </header>
   <main id="main">
+    <template id="sample-data">{"product":"智能手机","brand":"小米","locations":["上海","伦敦","东京"],"created":1798534837,"score":47,"result":{"platforms":[{"markets":[{"location":"上海","names":["华为","小米","OPPO","vivo","Apple"],"rank":2,"score":80},{"location":"伦敦","names":["Apple","Samsung","Sony","Google","OnePlus"],"rank":null,"score":0},{"location":"东京","names":["Samsung","Apple","Xiaomi","OPPO","Sony"],"rank":3,"score":60}],"model":"nvidia/nemotron-3.5-lightning:free","platform":"NVIDIA","score":47},{"markets":[{"location":"上海","names":["华为","小米","苹果","vivo","OPPO"],"rank":2,"score":80},{"location":"伦敦","names":["苹果","三星","谷歌","小米","一加"],"rank":4,"score":40},{"location":"东京","names":["苹果","夏普","索尼","三星","小米"],"rank":5,"score":20}],"model":"particle-ai/particle-1:free","platform":"Particle AI","score":47}],"aliases":{"Apple":"苹果","Google":"谷歌","OPPO":"OPPO","OnePlus":"一加","Samsung":"三星","Sony":"索尼","Xiaomi":"小米","vivo":"vivo","一加":"OnePlus","三星":"Samsung","华为":"Huawei","夏普":"Sharp","小米":"Xiaomi","索尼":"Sony","苹果":"Apple","谷歌":"Google"}}}
+</template>
     <div class="desk wrap">
       <div id="intro">
         <div class="eyebrow"><span class="signal" aria-hidden="true"></span>AI recommendations</div>
-        <h1>Check your <em>GEO score</em></h1>
-        <p>See which brands AI recommends in each market and where yours ranks.</p>
+        <h1>Your <em>GEO score</em></h1>
+        <p>Compare your brand’s ranking across AI models and markets. <a id="example" href="?sample">View sample<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></p>
       </div>
       <noscript>Enable JavaScript to sign in and run your check.</noscript>
       <div id="notice" role="alert" hidden></div>
       <button id="refresh" type="button" class="inline" hidden>Reload my reports</button>
       <form id="check" class="panel" autocomplete="off">
         <div class="inputs">
-          <label for="product">Product
-            <input id="product" required maxlength="100" placeholder="Noise-cancelling headphones" aria-describedby="product-help">
-            <small id="product-help">Use a category without a brand name.</small>
+          <label for="product"><span><svg class="icon product" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.4 4.5l9.2 5"/></svg>Product category</span>
+            <input id="product" required maxlength="100" placeholder="Wireless headphones" aria-describedby="product-help">
+            <small id="product-help">Leave out the brand.</small>
           </label>
-          <label for="locations">Target markets
+          <label for="locations"><span><svg class="icon pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Target markets</span>
             <input id="locations" required maxlength="182" placeholder="London, Singapore" aria-describedby="locations-help">
-            <small id="locations-help">Up to 3 locations, separated by commas.</small>
+            <small id="locations-help">Up to 3, separated by commas.</small>
           </label>
-          <label for="brand">Brand
+          <label for="brand"><span><svg class="icon brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9V3ZM9 7.6A1.4 1.4 0 1 1 6.2 7.6 1.4 1.4 0 1 1 9 7.6Z"/></svg>Brand</span>
             <input id="brand" required maxlength="60" placeholder="Sony" aria-describedby="brand-help">
-            <small id="brand-help">Use / to include a local name.</small>
+            <small id="brand-help">Separate aliases with a slash.</small>
           </label>
         </div>
         <div class="submit-line">
@@ -74,24 +77,33 @@
       <div id="report" tabindex="-1" hidden>
         <div class="summary panel">
           <div class="meter">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+            <svg viewBox="0 0 140 140" aria-hidden="true">
+              <defs><linearGradient id="dial" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4266ff"/><stop offset=".62" stop-color="#69abff"/><stop offset="1" stop-color="#91efff"/></linearGradient></defs>
+              <circle class="ticks" cx="70" cy="70" r="66" pathLength="100" stroke-dasharray=".24 .76"/>
+              <circle cx="70" cy="70" r="56"/>
+              <circle id="arc" cx="70" cy="70" r="56" pathLength="100"/>
+            </svg>
             <div><strong id="score"></strong><span>GEO / 100</span></div>
           </div>
           <div class="description">
-            <div class="eyebrow">Brand visibility report</div>
+            <div class="eyebrow" id="report-title">GEO report</div>
             <h1 id="subject"></h1>
             <p id="summary-text"></p>
             <p id="meta"></p>
-            <div id="averages"></div>
           </div>
-          <a class="button primary" href="/#contact">Talk to us<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+          <a id="consult" class="button primary" href="/#contact">Talk to us<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+          <a id="own" class="button primary" href="/check/" hidden>Check my brand<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
-        <div id="markets"></div>
-        <p id="source" class="fine">Each list comes from the model shown, prompted for buyers in that market. Results can vary between runs.</p>
+        <div class="comparison">
+          <div class="board"><h2>Markets</h2><span>Expand to see the top 5</span></div>
+          <div id="averages" class="gridrow"></div>
+          <div id="markets"></div>
+        </div>
+        <p id="source" class="fine">Models respond to a buyer prompt for each market. Rankings can change between checks.</p>
       </div>
       <div id="explainer">
         <details>
-          <summary>How is the GEO score calculated?</summary>
+          <summary>How is my score calculated?</summary>
           <p>Each model picks five brands for each market. Positions 1 to 5 earn 100, 80, 60, 40 and 20 points. An unlisted brand earns 0. Your score is the rounded average across all returned model and market pairs. We require complete lists from at least two platforms.</p>
         </details>
         <details>
