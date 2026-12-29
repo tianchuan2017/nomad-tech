@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nomadtech.work.gd/</loc></url>
+  <url><loc>https://nomadtech.work.gd/cases/</loc></url>
+  <url><loc>https://nomadtech.work.gd/cases/xiaomi/</loc></url>
+  <url><loc>https://nomadtech.work.gd/cases/nike/</loc></url>
+  <url><loc>https://nomadtech.work.gd/cases/byd/</loc></url>
   <url><loc>https://nomadtech.work.gd/zh/</loc></url>
-  <url><loc>https://nomadtech.work.gd/check/</loc></url>
-  <url><loc>https://nomadtech.work.gd/zh/check/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/cases/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/cases/xiaomi/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/cases/nike/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/cases/byd/</loc></url>
 </urlset>
