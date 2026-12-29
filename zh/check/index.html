@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://geo.178.157.60.143.nip.io:8443; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>免费查询品牌 GEO 评分｜诺码科技 Nomad Tech</title>
+  <meta name="description" content="输入商品、客群所在地和品牌，一次对比多个 AI 平台的推荐名单，查看品牌排名和 GEO 评分。">
+  <link rel="canonical" href="https://nomadtech.work.gd/zh/check/">
+  <link rel="alternate" hreflang="en" href="https://nomadtech.work.gd/check/">
+  <link rel="alternate" hreflang="zh-CN" href="https://nomadtech.work.gd/zh/check/">
+  <link rel="alternate" hreflang="x-default" href="https://nomadtech.work.gd/check/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css?v=b23738fd33">
+  <link rel="stylesheet" href="/assets/geo.css?v=29ea3cd209">
+  <meta property="og:title" content="免费查询品牌 GEO 评分｜诺码科技 Nomad Tech">
+  <meta property="og:description" content="输入商品、客群所在地和品牌，一次对比多个 AI 平台的推荐名单，查看品牌排名和 GEO 评分。">
+  <meta property="og:url" content="https://nomadtech.work.gd/zh/check/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://nomadtech.work.gd/assets/share-zh-CN.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/assets/geo.js?v=ed37e41b06" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="/zh/"><img src="/assets/mark.svg" width="44" height="36" alt="">诺码科技</a>
+      <div class="tools">
+        <a class="language" lang="en" hreflang="en" href="/check/"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM2.5 12h19M12 2.5a15.8 15.8 0 0 0 0 19 15.8 15.8 0 0 0 0-19Z"/></svg>English</a>
+        <button id="signin" class="button dark" type="button" disabled>登录</button>
+        <button id="account" class="button dark" type="button" hidden><svg class="icon report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h5"/></svg>我的报告</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="desk wrap">
+      <div id="intro">
+        <div class="eyebrow"><span class="signal" aria-hidden="true"></span>AI 推荐分析</div>
+        <h1>查询品牌 <em>GEO 评分</em></h1>
+        <p>对比不同地区的 AI 推荐名单，查看你的品牌排名。</p>
+      </div>
+      <noscript>请开启 JavaScript 后登录并查询。</noscript>
+      <div id="notice" role="alert" hidden></div>
+      <button id="refresh" type="button" class="inline" hidden>重新加载报告</button>
+      <form id="check" class="panel" autocomplete="off">
+        <div class="inputs">
+          <label for="product">商品
+            <input id="product" required maxlength="100" placeholder="无线降噪耳机" aria-describedby="product-help">
+            <small id="product-help">填写商品品类，省去品牌名。</small>
+          </label>
+          <label for="locations">客群所在地
+            <input id="locations" required maxlength="182" placeholder="杭州、新加坡" aria-describedby="locations-help">
+            <small id="locations-help">最多 3 个地区，用逗号或顿号分隔。</small>
+          </label>
+          <label for="brand">品牌
+            <input id="brand" required maxlength="60" placeholder="索尼 / Sony" aria-describedby="brand-help">
+            <small id="brand-help">中英文名可用 / 分隔。</small>
+          </label>
+        </div>
+        <div class="submit-line">
+          <div class="trial"><svg class="icon tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span id="trial">每个账号可免费查询一次。</span></div>
+          <button id="run" type="submit" class="button primary" disabled>免费查询<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+      </form>
+      <div id="pending" class="panel" role="status" tabindex="-1" hidden>
+        <span class="loading" aria-hidden="true"></span>
+        <div><h2>正在对比推荐名单</h2>
+        <p id="pending-info"></p>
+        <p>预计 2 分钟内完成。离开页面后，可在「我的报告」中查看结果。</p></div>
+      </div>
+      <div id="report" tabindex="-1" hidden>
+        <div class="summary panel">
+          <div class="meter">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+            <div><strong id="score"></strong><span>GEO 满分 100</span></div>
+          </div>
+          <div class="description">
+            <div class="eyebrow">品牌 GEO 报告</div>
+            <h1 id="subject"></h1>
+            <p id="summary-text"></p>
+            <p id="meta"></p>
+            <div id="averages"></div>
+          </div>
+          <a class="button primary" href="/zh/#contact">咨询优化方案<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+        </div>
+        <div id="markets"></div>
+        <p id="source" class="fine">各名单来自所列模型，按客群所在地模拟买家提问。不同时间的推荐结果会有变化。</p>
+      </div>
+      <div id="explainer">
+        <details>
+          <summary>GEO 评分怎么算？</summary>
+          <p>每个平台为每个地区推荐 5 个品牌。第 1 到第 5 名依次得 100、80、60、40、20 分，未上榜得 0 分。总分取全部有效平台与地区组合的平均值，四舍五入取整。至少两个平台返回完整名单才会使用免费次数。</p>
+        </details>
+        <details>
+          <summary>会保存哪些数据？</summary>
+          <p>我们通过 OpenRouter 将商品品类和地区提交给模型，收到名单后再匹配品牌栏中的名称。输入内容、模型回复、时间和评分会随账号保存，可在「我的报告」中回看。</p>
+        </details>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <small>© 2026 Nomad Tech</small>
+    <a href="/zh/">返回官网<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </footer>
+  <dialog id="auth" aria-labelledby="auth-title">
+    <button type="button" class="close" aria-label="关闭">×</button>
+    <h2 id="auth-title"></h2>
+    <p id="auth-copy"></p>
+    <form id="credentials">
+      <label for="username">用户名
+        <input id="username" name="username" autocomplete="username" minlength="3" maxlength="40" required autocapitalize="none" aria-describedby="user-help">
+        <small id="user-help">3–40 个字，可用中文、字母、数字、点、横线或下划线。</small>
+      </label>
+      <label for="password">密码
+        <input id="password" name="password" type="password" minlength="8" maxlength="128" required autocomplete="current-password" placeholder="至少 8 位">
+      </label>
+      <p id="auth-error" role="alert" hidden></p>
+      <button id="confirm" type="submit" class="button primary"></button>
+    </form>
+    <button id="switch" type="button" class="inline"></button>
+  </dialog>
+  <dialog id="history" aria-labelledby="history-title">
+    <button type="button" class="close" aria-label="关闭">×</button>
+    <h2 id="history-title">我的报告</h2>
+    <p id="profile"></p>
+    <div id="entries"></div>
+    <button id="logout" type="button" class="inline">退出登录</button>
+  </dialog>
+</body>
+</html>

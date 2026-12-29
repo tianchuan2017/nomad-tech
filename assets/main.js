@@ -31,9 +31,7 @@ language.addEventListener('click', () => {
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const section = [...document.querySelectorAll('main > section')].find(el =>
     el.getBoundingClientRect().bottom > innerHeight * 0.35);
-  const value = document.querySelector('#value').getBoundingClientRect();
   if (atEnd) language.hash = location.hash === '#contact' ? 'contact' : 'company';
-  else if (value.top <= innerHeight * .35 && value.bottom > innerHeight * .35) language.hash = 'value';
   else language.hash = section?.id || '';
 });
 
@@ -53,22 +51,58 @@ if (navigator.clipboard) {
   });
 }
 
-const fields = [...document.querySelectorAll('.calculation input')];
-const output = document.querySelector('.result output');
-const error = document.querySelector('#calc-error');
-const currency = new Intl.NumberFormat(chinese ? 'zh-CN' : 'en-US', { maximumFractionDigits: 2 });
-
-function estimate() {
-  const valid = fields.every(field => field.value !== '' && field.validity.valid);
-  error.hidden = valid;
-  for (const field of fields) field.setAttribute('aria-invalid', String(!field.validity.valid));
-  if (!valid) {
-    output.value = '—';
-    return;
-  }
-  const [leads, rate, margin] = fields.map(field => field.valueAsNumber);
-  output.value = (chinese ? '¥' : '$') + currency.format(leads * rate * margin / 100);
-  output.classList.toggle('compact', output.value.length > 9);
+const sectors = [...document.querySelectorAll('.sectors button')];
+document.querySelector('.sectors').hidden = false;
+for (const sector of sectors) {
+  sector.addEventListener('click', () => {
+    for (const button of sectors) {
+      button.setAttribute('aria-pressed', String(button === sector));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== sector;
+    }
+  });
 }
-for (const field of fields) field.addEventListener('input', estimate);
-estimate();
+
+const address = document.querySelector('.email a').textContent.trim();
+const request = document.querySelector('#request');
+const scope = document.querySelector('#scope');
+const product = document.querySelector('#product');
+const market = document.querySelector('#market');
+const draft = document.querySelector('#draft');
+const note = document.querySelector('#draft-note');
+const hint = note.textContent;
+const manual = document.querySelector('#manual');
+let plainText;
+
+function updateDraft() {
+  const subject = (chinese ? '询价 · ' : 'Quote request — ') + scope.value;
+  const body = chinese
+    ? ['您好，想了解以下服务的交付范围、周期和费用。', '', '服务类型　' + scope.value, '产品或官网　' + product.value.trim(), '目标市场　' + market.value.trim()]
+    : ['Hello, please send me a quote with the scope, timeline and fee.', '', 'Service · ' + scope.value, 'Product or website · ' + product.value.trim(), 'Target market · ' + market.value.trim()];
+  const text = body.join('\r\n');
+  draft.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  plainText = [address, subject, '', text].join('\r\n');
+  manual.hidden = true;
+  note.textContent = hint;
+}
+for (const link of document.querySelectorAll('[data-plan]')) {
+  link.href = '#contact';
+  link.addEventListener('click', () => {
+    scope.selectedIndex = Number(link.dataset.plan);
+    updateDraft();
+  });
+}
+request.addEventListener('input', updateDraft);
+document.querySelector('#copy-request').addEventListener('click', async () => {
+  const ok = navigator.clipboard && await navigator.clipboard.writeText(plainText).then(() => true, () => false);
+  note.textContent = ok
+    ? (chinese ? '已复制收件地址、主题和正文，请粘贴到邮箱中发送。' : 'Address, subject and message copied. Paste into your email app to send.')
+    : (chinese ? '请复制下方内容，在邮箱中发送。' : 'Copy the text below and send it from your email app.');
+  if (!ok) {
+    manual.value = plainText;
+    manual.hidden = false;
+    manual.select();
+  }
+});
+updateDraft();
+request.hidden = false;
+document.querySelector('.fallback').hidden = true;

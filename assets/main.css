@@ -1,6 +1,7 @@
 @font-face{font-family:Inter;src:url('inter-latin.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--blue:#194bfa;--ink:#0b1326;--grey:#536077;--line:#dfe5f0;--mist:#f5f8ff;--width:min(87%,1300px)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font-family:Inter,'PingFang SC','Microsoft YaHei',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:#cbd8ff;color:#071338}
@@ -71,24 +72,30 @@ h3{font-size:clamp(25px,2vw,32px);font-weight:570;letter-spacing:-.042em}
 .intro p:lang(zh-CN){max-width:20em;text-wrap:balance}
 .text-link{display:inline-flex;font-size:16px;color:var(--blue);margin-top:30px}
 .text-link:hover{color:inherit}
-.service{border-top:1px solid var(--line);display:grid;grid-template-columns:56px 1fr;padding:30px 0}
-.service:last-child{border-bottom:1px solid var(--line)}
-.service h3{font-size:23px;text-wrap:balance}
-.service .index{padding-top:6px;font-variant-numeric:tabular-nums}
-.service p{font-size:16px;margin-top:8px;text-wrap:pretty}
-.service p:lang(zh-CN){text-wrap:balance}
-.value{border-radius:18px;background:linear-gradient(105deg,#0a1837,#0e2870);color:white;padding:clamp(26px,3.2vw,48px);margin-top:clamp(40px,4.6vw,76px);scroll-margin-top:22px}
-.value p{font-size:14px;color:#d4e0fc;margin-top:10px}
-.calculation{display:grid;grid-template-columns:1.16fr .9fr 1fr 1.26fr;gap:clamp(20px,2.5vw,48px);margin-top:30px}
-.calculation label,.result{color:#d8e4ff;font-size:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-width:0}
-.field{display:flex;align-items:center;gap:8px;color:#c5d9ff;font-weight:500;font-size:20px;border-radius:8px;border:1px solid #6985ba;background:#ffffff0c;padding:0 16px;height:54px}
-.field:focus-within{border-color:#c3e2ff;box-shadow:0 0 0 3px #4878dc}
-.field input{appearance:textfield;-moz-appearance:textfield;min-width:0;width:100%;color:white;outline:0;font:inherit;border:0;background:none;padding:12px 0;letter-spacing:-.02em}
-.field input::-webkit-inner-spin-button,.field input::-webkit-outer-spin-button{-webkit-appearance:none}
-.result{border-left:1px solid #5873a8;padding-left:clamp(20px,2.5vw,46px)}
-output{font-size:clamp(29px,2.8vw,43px);line-height:1.1;color:white;letter-spacing:-.055em;font-weight:580;min-height:54px;display:flex;align-items:center;overflow-wrap:anywhere}
-output.compact{font-size:clamp(19px,1.75vw,26px)}
-#calc-error{color:#ffcebc}
+.services .split{align-items:center}
+.services .intro{padding-bottom:12px}
+.services .intro p{max-width:42ch}
+.services .intro p:lang(zh-CN){max-width:24em;text-wrap:pretty}
+.audit{background:#fff;border-radius:18px;box-shadow:0 16px 40px #1a37650b,0 1px 4px #19295b04;border:1px solid #d8e1f3;--pad:clamp(22px,2.35vw,36px);min-width:0}
+.audit-top,.sample,.sectors,.audit dt,.send,#copy-request{display:flex;align-items:center}
+.audit-top{justify-content:space-between;gap:14px;padding:18px var(--pad);border-bottom:1px solid var(--line)}
+.sample{font-size:14px;gap:8px;letter-spacing:-.02em;font-weight:600;white-space:nowrap}
+.sample .icon{color:var(--blue);width:19px;height:19px}
+.sectors{gap:2px}
+.sectors button{padding:10px 12px;border-radius:7px;font-size:13px;line-height:1.45;font-weight:535;letter-spacing:-.01em;color:var(--grey)}
+.sectors button:hover{color:var(--blue)}
+.sectors [aria-pressed=true]{background:#ebf1ff;color:#1245e9}
+.audit article{padding:0 var(--pad)}
+.audit h3{font-size:clamp(20px,1.6vw,24px);line-height:1.36;letter-spacing:-.032em;padding:26px 0;text-wrap:balance}
+.audit h3:lang(zh-CN){line-height:1.5;letter-spacing:-.01em}
+.audit dl,.audit dd{margin:0}
+.audit dl>div{display:grid;grid-template-columns:106px 1fr;border-top:1px solid #e7ecf5;padding:16px 0;gap:12px;line-height:1.55}
+.audit dt{align-self:start;gap:10px;font-size:14px;font-weight:570;color:#273656}
+.audit .icon{color:var(--blue)}
+.audit .gap{color:#b76404}
+.audit dd{font-size:15px;color:#47556d;letter-spacing:-.01em;text-wrap:pretty}
+.audit dl>div:last-child{padding-bottom:23px}
+.audit dl>div:last-child dd{color:var(--ink);font-weight:540}
 .pricing .wrap>p{margin-top:19px;text-wrap:pretty}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .offer{display:flex;flex-direction:column;padding:clamp(25px,2.6vw,40px)}
@@ -96,20 +103,33 @@ output.compact{font-size:clamp(19px,1.75vw,26px)}
 .offer:nth-child(2){background:linear-gradient(145deg,#eef4ff,#f8faff)}
 .offer h3{margin:15px 0 12px}
 .offer p{font-size:16px;text-wrap:pretty}
-.offer .unit{font-size:14px;border-top:1px solid var(--line);padding-top:19px;color:#40506c}
-.offer h3+p{margin-bottom:24px;flex:1}
+.offer h3+p{flex:1}
 .offer a{align-self:start;margin-top:24px;font-size:15px}
-.field:has([aria-invalid=true]){border-color:#ffb79e}
 .research{border-top:1px solid var(--line)}
-.company{background:linear-gradient(90deg,#09153044 65%,transparent),url('current.svg') center 27%/cover no-repeat,linear-gradient(112deg,#091530 25%,#0c2152 80%,#112c7b);color:white}
+.company{background:linear-gradient(90deg,#091530aa 32%,transparent 80%),url('current.svg') center 27%/cover no-repeat,linear-gradient(112deg,#091530 25%,#0c2152 80%,#112c7b);color:white}
 .company .eyebrow,.company .signal{color:#9dbeff}
 .company p,#copied{color:#d6e1f6}
 .company .intro p{max-width:45ch}
 .company .intro p:lang(zh-CN){max-width:26em}
 .company h2{margin-top:22px}
-#contact{align-self:center;position:relative;padding-left:56px}
-#contact p{max-width:40ch;margin:12px 0 18px}
-#contact p:lang(zh-CN){max-width:24em;text-wrap:pretty}
+.company .split{align-items:center}
+.company .intro{position:relative;min-width:0}
+.company .partners{font-size:14px;letter-spacing:0;margin:37px 0 8px;color:#c2d6ff}
+#contact{align-self:center;padding:clamp(28px,3vw,42px);background:#fff;color:var(--ink);border-radius:18px;outline:none;scroll-margin-top:24px}
+#contact p{font-size:15px;color:var(--grey);margin:12px 0 24px;text-wrap:pretty}
+#contact label{font-size:14px;letter-spacing:-.01em;display:block;min-width:0;font-weight:545}
+#contact :is(input,select,textarea){font:inherit;font-size:16px;font-weight:420;display:block;width:100%;min-width:0;padding:0 13px;height:46px;line-height:1.5;border:1px solid #c5cfe2;border-radius:7px;background:white;color:var(--ink);margin-top:9px}
+#contact select{cursor:pointer}
+#contact input::placeholder{color:#727e92}
+#contact :is(input,select,textarea):focus{outline:3px solid #e3ebff;border-color:var(--blue)}
+#contact textarea{height:auto;resize:vertical;padding-block:12px;font-size:14px}
+.request-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 24px}
+.send{gap:22px}
+.send .primary{font-size:15px;min-height:48px}
+#copy-request{font-size:14px;font-weight:550;gap:8px;min-height:44px;letter-spacing:-.025em}
+#copy-request:hover{color:var(--blue)}
+#contact #draft-note{font-size:13px;margin:14px 0 0;line-height:1.6;letter-spacing:0}
+.fallback{margin:0}
 .email{gap:12px;font-size:clamp(20px,2vw,32px);font-weight:550;letter-spacing:-.045em;color:#fff}
 .email a{gap:8px}
 .email a:hover{color:#b1cfff}
@@ -126,8 +146,16 @@ footer small{font-size:13px;color:var(--grey)}
 footer small span{padding-left:16px}
 footer>a:last-child{font-size:14px;gap:8px;font-weight:540}
 @media(max-width:1050px){
- .calculation{grid-template-columns:1fr 1fr;gap:26px}
- .result{padding-left:0;border-left:0}
+ .audit-top{align-items:start;flex-direction:column;gap:10px;padding-block:20px 12px}
+ .sectors{margin-left:-10px}
+ .audit dl>div{grid-template-columns:90px 1fr;gap:8px}
+ .audit dt{gap:6px}
+ .audit dd{font-size:14px}
+ .audit h3{padding-block:20px}
+ .company .split,.services .split{grid-template-columns:41% 54%}
+ .send{gap:15px}
+ .send .primary{padding:0 16px;gap:8px}
+ .request-fields{gap:10px}
  .offer{padding:26px 20px}
  .offer p{font-size:15px}
  :root{--width:89%}
@@ -138,7 +166,6 @@ footer>a:last-child{font-size:14px;gap:8px;font-weight:540}
  .lead p,.lead p:lang(zh-CN){max-width:42vw;font-size:16px}
  .areas article{padding:28px}
  .actions{gap:22px}
- #contact{padding-left:0}
  .mini{height:158px}
  .hero{min-height:514px}
 }
@@ -146,7 +173,14 @@ footer>a:last-child{font-size:14px;gap:8px;font-weight:540}
  .offer{padding:24px 16px}
  .offer h3{font-size:22px}
  .offer a{font-size:14px;gap:5px}
- .email{font-size:19px;gap:10px}
+ .email{font-size:clamp(16px,2vw,19px);gap:8px}
+ .email a{gap:3px}
+ .audit{--pad:18px}
+ .sectors button{padding:10px 9px}
+ #contact{padding:24px 20px}
+ #copy-request{font-size:13px;gap:5px}
+ .send .primary{font-size:14px;padding:0 12px}
+ .request-fields{grid-template-columns:1fr;gap:16px}
  .bar{gap:15px}
  .tools,nav{gap:14px}
  nav,.tools,.dark{font-size:13px}
@@ -163,18 +197,11 @@ footer>a:last-child{font-size:14px;gap:8px;font-weight:540}
  footer small span{display:block;text-align:center;padding:5px 0 0}
 }
 @media(max-width:760px){
- .value{padding:26px 22px;border-radius:14px;margin-top:32px}
- .value h3{font-size:23px}
- .calculation{gap:22px 16px}
- .calculation label,.result{font-size:13px;gap:9px}
- .field{padding:0 12px;height:48px;font-size:18px;gap:4px}
- output{min-height:48px}
  .offers{grid-template-columns:1fr;margin-top:26px}
  .offer{padding:27px 24px}
  .offer+.offer{border-left:0;border-top:1px solid var(--line)}
  .offer h3{font-size:24px;margin:10px 0}
  .offer h3+p{margin-bottom:12px}
- .offer .unit{border:0;padding:0}
  .offer a{font-size:15px;margin-top:18px}
  :root{--width:88%}
  html{scroll-padding-top:66px}
@@ -203,19 +230,28 @@ footer>a:last-child{font-size:14px;gap:8px;font-weight:540}
  .section{padding:62px 0}
  h2{font-size:35px}
  #service-title:lang(zh-CN){font-size:min(35px,9.3vw)}
- .areas,.split{grid-template-columns:1fr;gap:18px}
- .split{gap:34px}
+ .areas,.company .split,.services .split{grid-template-columns:minmax(0,1fr);gap:18px}
+ .services .split{gap:30px}
+ .services .intro{padding-bottom:0}
+ .company .split{gap:44px}
  .areas{margin-top:26px}
  .areas article{padding:24px}
  .mini{height:142px;margin-bottom:25px}
  .areas h3{margin:9px 0}
- p,.areas p,.service p{font-size:15px}
+ p,.areas p{font-size:15px}
  .intro p{margin-top:15px}
- .service{grid-template-columns:40px 1fr;padding:24px 0}
- .service h3{font-size:21px}
+ .intro p,.services .intro p,.services .intro p:lang(zh-CN){max-width:35em}
+ .audit{--pad:22px;border-radius:14px}
+ .audit-top{gap:12px}
+ .sectors{display:grid;grid-template-columns:repeat(3,1fr);margin-left:0;width:100%}
+ .sectors button{font-size:13px;padding:11px 2px}
+ .audit h3{font-size:19px}
+ .audit dl>div{grid-template-columns:84px 1fr;padding:13px 0}
+ .audit dt{font-size:13px}
  .text-link{margin-top:22px}
- #contact{border-top:1px solid #50679c;padding:31px 0 0}
- #contact p{margin:10px 0 10px}
+ #contact{padding:26px 22px;border-radius:14px;margin:0}
+ .send{gap:20px}
+ .company .partners{margin-top:24px}
  .email{font-size:clamp(16px,5vw,26px);gap:10px}
  .company{background-size:cover,auto 69%,cover;background-position:center,48% 130%,center}
  footer{display:grid;grid-template-columns:auto auto;padding:28px 0;gap:16px;min-height:0}
@@ -223,15 +259,16 @@ footer>a:last-child{font-size:14px;gap:8px;font-weight:540}
  footer small span{display:inline;padding-left:9px}
  footer>a:last-child{justify-self:end;font-size:13px}
 }
-@media(max-width:426px){
- .value{padding:24px 18px}
- .calculation{display:flex;flex-direction:column;gap:14px;margin-top:20px}
- .calculation label,.result{display:grid;grid-template-columns:1fr 45%;align-items:center}
- .field{height:44px;padding:0 10px}
- .result{margin-top:4px;padding-top:12px;border-top:1px solid #5873a8;grid-template-columns:.95fr 1.05fr}
- output{font-size:26px;justify-content:flex-end;text-align:right}
-}
 @media(max-width:375px){
+ .audit{--pad:16px}
+ .audit dl>div{grid-template-columns:75px 1fr;gap:6px}
+ .sectors button{font-size:12px}
+ .audit dd{font-size:13px}
+ #contact{padding:22px 16px}
+ .send{gap:12px}
+ #copy-request .icon{display:none}
+ .send .primary{font-size:13px;min-height:44px}
+ .hero .eyebrow:lang(en){font-size:min(10px,2.98vw);letter-spacing:.055em;gap:6px}
  .email{gap:6px}
  .email a{gap:4px}
  .offer{padding:22px 18px}

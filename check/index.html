@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://geo.178.157.60.143.nip.io:8443; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Free brand GEO score | Nomad Tech</title>
+  <meta name="description" content="Enter your product, target markets and brand to compare AI recommendations and see your GEO score.">
+  <link rel="canonical" href="https://nomadtech.work.gd/check/">
+  <link rel="alternate" hreflang="en" href="https://nomadtech.work.gd/check/">
+  <link rel="alternate" hreflang="zh-CN" href="https://nomadtech.work.gd/zh/check/">
+  <link rel="alternate" hreflang="x-default" href="https://nomadtech.work.gd/check/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css?v=b23738fd33">
+  <link rel="stylesheet" href="/assets/geo.css?v=29ea3cd209">
+  <meta property="og:title" content="Free brand GEO score | Nomad Tech">
+  <meta property="og:description" content="Enter your product, target markets and brand to compare AI recommendations and see your GEO score.">
+  <meta property="og:url" content="https://nomadtech.work.gd/check/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://nomadtech.work.gd/assets/share-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/assets/geo.js?v=ed37e41b06" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="/"><img src="/assets/mark.svg" width="44" height="36" alt="">Nomad Tech</a>
+      <div class="tools">
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/zh/check/"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM2.5 12h19M12 2.5a15.8 15.8 0 0 0 0 19 15.8 15.8 0 0 0 0-19Z"/></svg>中文</a>
+        <button id="signin" class="button dark" type="button" disabled>Sign in</button>
+        <button id="account" class="button dark" type="button" hidden><svg class="icon report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h5"/></svg>My reports</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="desk wrap">
+      <div id="intro">
+        <div class="eyebrow"><span class="signal" aria-hidden="true"></span>AI recommendations</div>
+        <h1>Check your <em>GEO score</em></h1>
+        <p>See which brands AI recommends in each market and where yours ranks.</p>
+      </div>
+      <noscript>Enable JavaScript to sign in and run your check.</noscript>
+      <div id="notice" role="alert" hidden></div>
+      <button id="refresh" type="button" class="inline" hidden>Reload my reports</button>
+      <form id="check" class="panel" autocomplete="off">
+        <div class="inputs">
+          <label for="product">Product
+            <input id="product" required maxlength="100" placeholder="Noise-cancelling headphones" aria-describedby="product-help">
+            <small id="product-help">Use a category without a brand name.</small>
+          </label>
+          <label for="locations">Target markets
+            <input id="locations" required maxlength="182" placeholder="London, Singapore" aria-describedby="locations-help">
+            <small id="locations-help">Up to 3 locations, separated by commas.</small>
+          </label>
+          <label for="brand">Brand
+            <input id="brand" required maxlength="60" placeholder="Sony" aria-describedby="brand-help">
+            <small id="brand-help">Use / to include a local name.</small>
+          </label>
+        </div>
+        <div class="submit-line">
+          <div class="trial"><svg class="icon tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span id="trial">Create an account for one free check.</span></div>
+          <button id="run" type="submit" class="button primary" disabled>Check for free<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+      </form>
+      <div id="pending" class="panel" role="status" tabindex="-1" hidden>
+        <span class="loading" aria-hidden="true"></span>
+        <div><h2>Comparing recommendations</h2>
+        <p id="pending-info"></p>
+        <p>This can take up to two minutes. You can leave and reopen My reports later.</p></div>
+      </div>
+      <div id="report" tabindex="-1" hidden>
+        <div class="summary panel">
+          <div class="meter">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+            <div><strong id="score"></strong><span>GEO / 100</span></div>
+          </div>
+          <div class="description">
+            <div class="eyebrow">Brand visibility report</div>
+            <h1 id="subject"></h1>
+            <p id="summary-text"></p>
+            <p id="meta"></p>
+            <div id="averages"></div>
+          </div>
+          <a class="button primary" href="/#contact">Talk to us<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+        </div>
+        <div id="markets"></div>
+        <p id="source" class="fine">Each list comes from the model shown, prompted for buyers in that market. Results can vary between runs.</p>
+      </div>
+      <div id="explainer">
+        <details>
+          <summary>How is the GEO score calculated?</summary>
+          <p>Each model picks five brands for each market. Positions 1 to 5 earn 100, 80, 60, 40 and 20 points. An unlisted brand earns 0. Your score is the rounded average across all returned model and market pairs. We require complete lists from at least two platforms.</p>
+        </details>
+        <details>
+          <summary>What data is saved?</summary>
+          <p>We send the product category and markets to models through OpenRouter. The brand field is used for matching once the lists arrive. We save your inputs, model responses, timestamps and scores with your account. View past checks in My reports.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <small>© 2026 Nomad Tech</small>
+    <a href="/">Company website<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </footer>
+  <dialog id="auth" aria-labelledby="auth-title">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="auth-title"></h2>
+    <p id="auth-copy"></p>
+    <form id="credentials">
+      <label for="username">Username
+        <input id="username" name="username" autocomplete="username" minlength="3" maxlength="40" required autocapitalize="none" aria-describedby="user-help">
+        <small id="user-help">3–40 letters, numbers, periods, hyphens or underscores.</small>
+      </label>
+      <label for="password">Password
+        <input id="password" name="password" type="password" minlength="8" maxlength="128" required autocomplete="current-password" placeholder="At least 8 characters">
+      </label>
+      <p id="auth-error" role="alert" hidden></p>
+      <button id="confirm" type="submit" class="button primary"></button>
+    </form>
+    <button id="switch" type="button" class="inline"></button>
+  </dialog>
+  <dialog id="history" aria-labelledby="history-title">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="history-title">My reports</h2>
+    <p id="profile"></p>
+    <div id="entries"></div>
+    <button id="logout" type="button" class="inline">Sign out</button>
+  </dialog>
+</body>
+</html>
