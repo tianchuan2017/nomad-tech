@@ -12,6 +12,9 @@
 
   const language = document.querySelector('.language');
   if (el('report')) {
+    if (/^#(?:q|industry|page)=/.test(location.hash)) {
+      for (const link of document.querySelectorAll('.language, header .dark, .back')) link.hash = location.hash;
+    }
     const cities = [...document.querySelectorAll('.place')];
     const index = cities.findIndex(city => city.dataset.city === query.get('market'));
     if (index >= 0) {
@@ -62,6 +65,7 @@
     const hash = params.toString() ? '#' + params : '';
     if (location.hash !== hash) history.replaceState(null, '', location.pathname + hash);
     language.hash = hash;
+    for (const card of cards) if (!card.hidden) card.hash = hash;
   }
   function refresh() {
     limit = batch;

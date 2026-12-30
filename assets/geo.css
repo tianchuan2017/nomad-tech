@@ -219,8 +219,8 @@ progress::-moz-progress-bar{background:var(--fill);border-radius:6px}
  .bars{padding-top:13px;gap:6px}
  .case{padding:19px 21px}
 }
+@media(max-width:480px){#filters:lang(en){grid-template-columns:1fr}}
 @media(max-width:400px){
- #filters:lang(en){grid-template-columns:1fr}
  #filters input:lang(zh-CN){font-size:13px}
  #filter:lang(zh-CN){padding-left:29px}.find svg{left:9px;width:14px}
  .identity h2{font-size:22px}
