@@ -152,6 +152,8 @@
 #results p{margin:6px 0 0;color:#e3eaf8}
 #results.interactive strong{display:none}
 #results.interactive li{margin:0}
+.deliverable strong{display:block;font-weight:590;margin-bottom:5px;color:var(--accent);font-size:13px}
+#contact #pilot-brief{margin:12px 0 0;font-size:14px;line-height:1.65;color:#cbdaf3;text-wrap:pretty}
 .experiment>div{padding-left:19px;border-left:2px solid var(--accent);margin-top:24px}
 .experiment strong+p{margin-top:5px;color:#d4e0f5}
 .credit{padding:6px 0 17px;font-size:13px}

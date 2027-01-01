@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/main.css?v=361e97a2ba">
-  <link rel="stylesheet" href="/assets/studies.css?v=7d4862aec1">
+  <link rel="stylesheet" href="/assets/studies.css?v=73bb27b926">
   <meta property="og:type" content="website">
   <meta property="og:title" content="诺码科技 Nomad Tech｜AI 搜索营销与生成式引擎优化（GEO）">
   <meta property="og:description" content="客户向 AI 咨询时，你的品牌能否进入候选名单？诺码科技对比不同大模型在各地的推荐结果，帮品牌找到提升曝光的机会。">
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://nomadtech.work.gd/assets/share-zh-CN.jpg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Nomad Tech", "alternateName": "诺码科技", "legalName": "杭州诺码网络科技有限公司", "url": "https://nomadtech.work.gd/", "logo": "https://nomadtech.work.gd/assets/mark.svg", "foundingDate": "2018-11-23", "address": {"@type": "PostalAddress", "addressLocality": "Hangzhou", "addressRegion": "Zhejiang", "addressCountry": "CN"}, "email": "hello@nomadtech.work.gd", "description": "客户向 AI 咨询时，你的品牌能否进入候选名单？诺码科技对比不同大模型在各地的推荐结果，帮品牌找到提升曝光的机会。", "knowsAbout": ["Generative Engine Optimization (GEO)", "Large language model evaluation", "Recommender systems"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "GEO 营销服务", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "品牌诊断", "description": "对比品牌与竞品的推荐排名。"}, "description": "单次", "url": "https://nomadtech.work.gd/zh/#pricing"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "持续优化", "description": "优化产品资料，跟踪排名变化。"}, "description": "按月", "url": "https://nomadtech.work.gd/zh/#pricing"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "企业定制", "description": "将多市场数据接入企业系统。"}, "description": "按项目", "url": "https://nomadtech.work.gd/zh/#pricing"}]}}</script>
-  <script src="/assets/main.js?v=eeb86b3142" defer></script>
+  <script src="/assets/main.js?v=608fa0f3d0" defer></script>
 </head>
 <body id="home">
   <a class="skip" href="#main">跳到正文</a>
@@ -191,6 +191,8 @@
               <option>请推荐合适的方案</option>
               <option>品牌诊断</option><option>持续优化</option><option>企业定制</option>
             </select>
+            <template id="pilot-options"><option data-study="pool-care" data-market="澳大利亚" data-brief="根据两张商品页和分款销量，交付一版按捞叶时长推荐机型的比价页，分别用促销价和划线价核算保本所需的销量。">两款分流比价试点</option><option data-study="precision-scanning" data-market="美国" data-brief="拿一张零件图和同一截面的三次试扫读数，做一份工坊送样单，把外形复刻和尺寸验收分开报价。">工坊试扫试点</option><option data-study="indoor-cycling" data-market="英国" data-brief="按一家门店的配件库存和工位排班，做一页车型适配说明，附一张列清主机、塔基、工时和交车日的报价单。">车店装车试点</option><option data-study="first-chords" data-market="美国" data-brief="照着实机耳机孔和随箱清单，写一版拆礼演示脚本。退货记录单把耳机连接和首次上手分开统计。">送礼选购试点</option><option data-study="parking-watch" data-market="英国" data-brief="从一家店的车型和套件清单做预约核对表，附交车时的远程验收步骤和 30 天免费返工成本表。">安装交车试点</option><option data-study="pet-feeding" data-market="美国" data-brief="根据两只猫的分餐方式写一版件数选择题。退货期后按保护一只碗或两只碗，分别核算每户留下几台。">双猫分餐试点</option><option data-study="camp-coffee" data-market="澳大利亚" data-brief="按实测水温、水量和营地人数做备水计算表，再给有炉具和没炉具的买家各写一版续航说明。">多人备水试点</option><option data-study="trade-shows" data-market="美国" data-brief="用一张排班表做逐桌报价和语包装机清单，列出断网面谈与电话回访的两套验收步骤。">展会报价试点</option><option data-study="travel-displays" data-market="美国" data-brief="从常见机型和已有配件做接线图与去重加购清单，退货表把买重、用不上、接好后黑屏分开记。">配件选购试点</option><option data-study="lawn-care" data-market="英国" data-brief="用坡面与边缘两张照片做勘测表和派车规则，再用一个服务区的完工毛利和空跑成本复算。">草坪派工试点</option></template>
+            <p id="pilot-brief" hidden></p>
             <div class="request-fields">
               <label>产品或官网<input id="product" type="text" maxlength="100" placeholder="产品名或网址"></label>
               <label>目标市场<input id="market" type="text" maxlength="70" placeholder="地区或客户群体"></label>

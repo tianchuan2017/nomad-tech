@@ -31,7 +31,7 @@ language.addEventListener('click', () => {
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const section = [...document.querySelectorAll('main > section')].find(el =>
     el.getBoundingClientRect().bottom > innerHeight * 0.35);
-  if (atEnd) language.hash = location.hash === '#contact' ? 'contact' : 'company';
+  if (atEnd || section?.id === 'company') language.hash = location.hash === '#contact' ? 'contact' : 'company';
   else language.hash = section?.id || '';
 });
 
@@ -71,6 +71,14 @@ const draft = document.querySelector('#draft');
 const note = document.querySelector('#draft-note');
 const hint = note.textContent;
 const manual = document.querySelector('#manual');
+const study = new URLSearchParams(location.search).get('study');
+const pilot = [...document.querySelector('#pilot-options').content.children].find(item => item.dataset.study === study);
+const brief = document.querySelector('#pilot-brief');
+if (pilot) {
+  scope.add(pilot);
+  pilot.selected = true;
+  market.value = pilot.dataset.market;
+}
 let plainText;
 
 function updateDraft() {
@@ -78,6 +86,15 @@ function updateDraft() {
   const body = chinese
     ? ['您好，想了解以下服务的交付范围、周期和费用。', '', '服务类型　' + scope.value, '产品或官网　' + product.value.trim(), '目标市场　' + market.value.trim()]
     : ['Hello, please send me a quote with the scope, timeline and fee.', '', 'Service · ' + scope.value, 'Product or website · ' + product.value.trim(), 'Target market · ' + market.value.trim()];
+  if (pilot) {
+    brief.hidden = !pilot.selected;
+    language.search = pilot.selected ? '?study=' + study : '';
+    if (pilot.selected) {
+      brief.textContent = pilot.dataset.brief;
+      body.push('', (chinese ? '希望试做的内容' : 'Requested pilot'), brief.textContent,
+        location.origin + location.pathname + 'studies/' + study + '/#pilot');
+    }
+  }
   const text = body.join('\r\n');
   draft.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
   plainText = [address, subject, '', text].join('\r\n');
