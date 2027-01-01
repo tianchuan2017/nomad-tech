@@ -41,14 +41,11 @@
 .story-tag .icon{margin-left:auto;width:19px;height:19px}
 .clause{display:inline-block;max-width:100%}
 .focus-card h3,.study-row h3{font-size:clamp(20px,1.69vw,26px);line-height:1.29;letter-spacing:-.035em;text-wrap:pretty}
-.focus-card h3{margin:13px 0 23px}
 .focus-card h3:lang(zh-CN),.study-row h3:lang(zh-CN){font-size:clamp(19px,1.52vw,23px);line-height:1.48;letter-spacing:-.025em;text-wrap:balance}
 .observation{gap:clamp(10px,1vw,17px);font-variant-numeric:tabular-nums}
-.card-copy .observation{margin-top:auto;padding-top:19px;border-top:1px solid var(--line)}
 .observation strong,.observation small{display:block;font-size:13px;font-weight:510;line-height:1.4;color:#e6eefd}
 .observation small{font-size:12px;font-weight:430;margin-top:4px;color:#a9b9d4}
 .reading-numbers{gap:.23em;white-space:nowrap;font-size:clamp(25px,2.43vw,37px);line-height:1.05;font-weight:520;letter-spacing:-.065em}
-.reading-numbers .icon{width:.73em;height:.73em;color:#829bc1}
 .reading-numbers b{font-weight:600;color:var(--accent,var(--blue))}
 .reading{background:radial-gradient(ellipse 78% 650px at 55% 0,#0e1c3a,transparent 92%),var(--space)}
 .reading main{padding-bottom:56px}
@@ -69,7 +66,6 @@
 .study-row:last-child{border-bottom:1px solid var(--line)}
 .study-row:hover{background:#79a5ff08}
 .study-row>.up{color:#91a7d0}
-.study-row .reading-numbers{font-size:27px}
 .study-row .story-tag{color:#b7caeb}
 .study-row h3,.study-row h3:lang(zh-CN){font-size:clamp(18px,1.38vw,22px);line-height:1.4;letter-spacing:-.023em}
 .folio-links{margin-top:34px}
@@ -164,7 +160,6 @@
 @media(max-width:1100px){
  .story-lead,.chapter{gap:28px}
  .study-row{grid-template-columns:21% 1fr 235px 21px;gap:14px}
- .card-copy .observation{flex-direction:column;align-items:flex-start}
  .feature-stat.with-art .observation{padding:20px 16px}
  .story h1,.story h1:lang(zh-CN){font-size:clamp(33px,4.1vw,44px)}
 }
@@ -186,9 +181,6 @@
  .focus-set,.story-lead,.chapter{grid-template-columns:minmax(0,1fr)}
  .focus-set{gap:20px}
  .card-copy{padding:20px}
- .card-copy .observation{flex-direction:row;align-items:center;gap:16px;padding-top:16px}
- .card-copy .reading-numbers{font-size:30px}
- .card-copy h3,.card-copy h3:lang(zh-CN){font-size:22px;margin:11px 0 19px}
  .folio-heading{display:block;margin-bottom:16px}
  .folio-heading h2,.directory h2{font-size:29px}
  .folio-heading p{margin:11px 0 0}
@@ -246,8 +238,8 @@
  .reading .bar .brand{font-size:17px}
  .reading .shelf{font-size:12px}
  .card-copy{padding:16px}
- .card-copy .observation,.feature-stat.with-art .observation{gap:11px}
- .card-copy .reading-numbers,.feature-stat.with-art .reading-numbers{font-size:26px}
+ .feature-stat.with-art .observation{gap:11px}
+ .feature-stat.with-art .reading-numbers{font-size:26px}
  .city-data{padding:16px 10px}
  .ticks{gap:3px}
  .ticks i{width:9px;height:9px}
@@ -262,3 +254,52 @@
 @media(forced-colors:active){
  .picker input:checked+span{outline:3px solid Highlight;outline-offset:-3px}
 }
+
+/* Sales tools and worksheet */
+.card-copy h3,.card-copy h3:lang(zh-CN){margin:13px 0 10px}
+.card-copy p,.card-copy p:lang(zh-CN){font-size:15px;color:#c4d0e4;line-height:1.63;margin:0 0 23px}
+.use-tool{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:17px;border-top:1px solid var(--line);margin-top:auto;font-size:14px;font-weight:540;color:var(--accent)}
+.use-tool .icon{flex:none;width:18px}
+.directory .study-row .observation strong{font-size:15px;color:#c1d5fc}
+.directory .study-row .observation small{font-size:13px}
+.story .feature-stat:not(.with-art) strong{max-width:30ch;text-wrap:balance;font-size:17px;line-height:1.5}
+.feature-stat .reading-numbers{letter-spacing:-.052em}
+#guide p+p{margin-top:13px}
+#guide .source-note{font-size:13px;line-height:1.65;color:#a3b2cd;padding-top:15px;border-top:1px solid var(--line);margin-top:20px}
+.tool-label{font-size:20px;font-weight:560;letter-spacing:-.02em;margin-bottom:20px;line-height:1.3}
+.reply-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:19px}
+.reply-actions button{border:1px solid #4a5973;padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.32;color:var(--accent);background:#0c1527}
+.reply-actions button:hover,.reply-actions button:focus-visible{background:var(--tint);border-color:var(--accent)}
+.reply-actions small{font-size:13px;color:#cfdaec}
+.reply-actions small:has(textarea){width:100%}
+.reply-actions textarea{min-height:140px;line-height:1.6}
+.sheet{padding-block:clamp(36px,4.2vw,56px);align-items:start}
+.sheet .chapter-no{letter-spacing:.02em}
+.calculation{padding:0 2px;color-scheme:dark}
+.calculation select{width:auto;max-width:100%;padding-right:38px;margin:0 0 20px}
+.amounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.amounts label,.slot{display:flex;flex-direction:column;justify-content:flex-end;color:#d3def2;font-size:14px;line-height:1.34;min-width:0}
+.amounts input,.slot input{font-variant-numeric:tabular-nums;padding:9px 11px}
+.slot{margin-top:17px}
+.slot input:disabled{opacity:.42}
+.calculation output{display:block;padding:17px 18px;border-left:2px solid var(--accent);background:linear-gradient(105deg,var(--tint),#0b1326);margin-top:20px;font-size:15px;line-height:1.65;color:#dbe6f8;overflow-wrap:anywhere}
+.calculation output strong{font-size:clamp(19px,1.74vw,26px);display:block;margin-bottom:7px;font-variant-numeric:tabular-nums;letter-spacing:-.017em;color:var(--accent);line-height:1.35}
+#worksheet[data-sheet=indoor-cycling] .amounts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:540px){
+ .amounts{gap:13px}
+ .amounts input{padding:8px}
+ .calculation output{padding:15px}
+ .reply-actions button{min-height:44px}
+}
+@media(max-width:410px){
+ #worksheet[data-sheet=indoor-cycling] .amounts{grid-template-columns:1fr 1fr}
+ #worksheet[data-sheet=indoor-cycling] .amounts label:first-child{grid-column:1 / -1}
+}
+
+.focus-card h3:lang(zh-CN) .clause{display:block;text-wrap:balance}
+.example{border-collapse:collapse;width:100%;margin-top:24px;text-align:right;line-height:1.5;font-size:14px;font-variant-numeric:tabular-nums;color:#e0e9fb}
+.example caption{text-align:left;font-size:13px;color:#adbedb;padding-bottom:7px}
+.example th,.example td{padding:8px 0 8px 8px;border-bottom:1px solid var(--line);font-weight:450}
+.example th:first-child{text-align:left;padding-left:0}
+.example th[scope=col]{color:#bbccea;font-size:13px}
+.example td:last-child{color:var(--accent);font-weight:600}
