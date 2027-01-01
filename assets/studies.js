@@ -1,4 +1,13 @@
 const zh = document.documentElement.lang === 'zh-CN';
+const language = document.querySelector('header .language');
+function openStudySection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+  language.hash = target?.id || '';
+}
+openStudySection();
+window.addEventListener('hashchange', openStudySection);
+
 for (const button of document.querySelectorAll('.copy-query')) {
   if (!navigator.clipboard?.writeText) continue;
   button.hidden = false;
