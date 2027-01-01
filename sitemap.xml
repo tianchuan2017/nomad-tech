@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nomadtech.work.gd/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/pool-care/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/precision-scanning/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/indoor-cycling/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/first-chords/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/parking-watch/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/pet-feeding/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/camp-coffee/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/trade-shows/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/travel-displays/</loc></url>
+  <url><loc>https://nomadtech.work.gd/studies/lawn-care/</loc></url>
   <url><loc>https://nomadtech.work.gd/cases/</loc></url>
   <url><loc>https://nomadtech.work.gd/cases/xiaomi/</loc></url>
   <url><loc>https://nomadtech.work.gd/cases/nike/</loc></url>
@@ -103,6 +114,17 @@
   <url><loc>https://nomadtech.work.gd/cases/tefal/</loc></url>
   <url><loc>https://nomadtech.work.gd/cases/hp/</loc></url>
   <url><loc>https://nomadtech.work.gd/zh/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/pool-care/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/precision-scanning/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/indoor-cycling/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/first-chords/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/parking-watch/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/pet-feeding/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/camp-coffee/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/trade-shows/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/travel-displays/</loc></url>
+  <url><loc>https://nomadtech.work.gd/zh/studies/lawn-care/</loc></url>
   <url><loc>https://nomadtech.work.gd/zh/cases/</loc></url>
   <url><loc>https://nomadtech.work.gd/zh/cases/xiaomi/</loc></url>
   <url><loc>https://nomadtech.work.gd/zh/cases/nike/</loc></url>
